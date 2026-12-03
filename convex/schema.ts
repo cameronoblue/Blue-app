@@ -1,6 +1,7 @@
 import { authTables } from '@convex-dev/auth/server'
 import { defineSchema, defineTable } from 'convex/server'
 import { v } from 'convex/values'
+import { tagSettings, tagData } from './autoTagModel'
 
 export const eventColor = v.union(v.literal('blue'), v.literal('violet'), v.literal('mint'), v.literal('amber'), v.literal('rose'))
 export const logLocation = v.object({ latitude: v.number(), longitude: v.number(), accuracy: v.number(), capturedAt: v.number() })
@@ -14,6 +15,9 @@ export const pollPhase = v.union(v.literal('lobby'), v.literal('question'), v.li
 export const pollFormat = v.union(v.literal('bar'), v.literal('pie'), v.literal('donut'), v.literal('table'), v.literal('cloud'), v.literal('answers'))
 export default defineSchema({
   ...authTables,
+  autoTagProjects: defineTable({ ...tagSettings, ownerId: v.id('users'), revision: v.number(), updatedAt: v.number(), rowCount: v.number(), layerCount: v.number(), fontAssetIds: v.array(v.id('autoTagAssets')) }).index('by_ownerId', ['ownerId']),
+  autoTagContents: defineTable({ projectId: v.id('autoTagProjects'), ...tagData }).index('by_projectId', ['projectId']),
+  autoTagAssets: defineTable({ ownerId: v.id('users'), storageId: v.id('_storage'), name: v.string(), kind: v.union(v.literal('image'), v.literal('font')) }).index('by_ownerId', ['ownerId']),
   polls: defineTable({
     ownerId: v.id('users'), title: v.string(), description: v.string(), code: v.string(),
     questions: v.array(pollQuestion), status: pollStatus, resultsVisible: v.boolean(), participantCount: v.number(),

@@ -13,6 +13,8 @@ export const router = createBrowserRouter([{ element: <RootLayout />, errorEleme
   ] },
   { element: <ProtectedLayout />, children: [
     { path: 'apps', element: <Dashboard /> },
+    { path: 'auto-tag', lazy: async () => ({ Component: (await import('./pages/auto-tag')).AutoTagPage }) },
+    { path: 'auto-tag/:id', lazy: async () => ({ Component: (await import('./pages/auto-tag')).AutoTagEditorPage }) },
     { path: 'polls', lazy: async () => ({ Component: (await import('./pages/polls')).PollsPage }) },
     { path: 'polls/new', lazy: async () => ({ Component: (await import('./pages/polls')).NewPollPage }) },
     { path: 'polls/:id', lazy: async () => ({ Component: (await import('./pages/polls')).PollHostPage }) },

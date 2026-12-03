@@ -10,6 +10,8 @@
 
 import type * as accounts from "../accounts.js";
 import type * as auth from "../auth.js";
+import type * as autoTag from "../autoTag.js";
+import type * as autoTagModel from "../autoTagModel.js";
 import type * as basketball from "../basketball.js";
 import type * as credentials from "../credentials.js";
 import type * as http from "../http.js";
@@ -27,6 +29,8 @@ import type {
 declare const fullApi: ApiFromModules<{
   accounts: typeof accounts;
   auth: typeof auth;
+  autoTag: typeof autoTag;
+  autoTagModel: typeof autoTagModel;
   basketball: typeof basketball;
   credentials: typeof credentials;
   http: typeof http;
